@@ -1,0 +1,120 @@
+SchemeSathi CLI - self-test
+===========================
+
+## Database connectivity (DriverManager / Connection)
+      JDBC stack : Java CLI -> JDBC API 4.2 -> MySQL Connector/J mysql-connector-j-9.7.0 (Revision: 0aade1f13bcc98faf7dda5c02e782481eb291f62) -> MySQL 8.0.46-shim
+      JDBC URL   : jdbc:mysql://127.0.0.1:33306/scheme_sathi  (catalog: scheme_sathi)
+      Config from: environment variables only
+  [PASS] Connected through MySQL Connector/J
+
+## Database connection failure is reported as SQLException
+  [PASS] Unreachable server -> SQLException (SQLState 08S01)
+
+## User registration (PreparedStatement + executeUpdate)
+  [PASS] Registered temporary user A (id 1)
+  [PASS] users + user_profiles rows stored and read back
+  [PASS] Password stored as PBKDF2 hash, not plain text
+
+## Duplicate username validation
+  [PASS] Same username (different case) rejected  -> "Username 'cli.selftest.1794981789707.a@example.com' is already registered. Please sign in or choose another."
+
+## Registration input validation
+  [PASS] Empty name rejected  -> "Name cannot be empty."
+  [PASS] Negative income rejected  -> "Annual family income cannot be negative."
+  [PASS] Password/confirm mismatch rejected  -> "Password and confirm password do not match."
+  [PASS] Rejected registrations wrote nothing
+  [PASS] Non-numeric age rejected  -> "Age must be a whole number, e.g. 21."
+  [PASS] Age 0 rejected  -> "Age must be between 1 and 120."
+  [PASS] Negative income string rejected  -> "Income cannot be negative."
+
+## Login (executeQuery + password verification)
+  [PASS] Valid credentials accepted; hash not kept in session
+  [PASS] Invalid password rejected  -> "Invalid username or password."
+  [PASS] Unknown username rejected with the same message  -> "Invalid username or password."
+
+## SQL injection prevention
+  [PASS] Login: ' OR '1'='1 does not bypass authentication  -> "Invalid username or password."
+  [PASS] Login: comment-out attack does not bypass the password  -> "Invalid username or password."
+  [PASS] Search: ' OR 1=1 -- returns no rows (treated as text)
+  [PASS] Search: '%' is matched literally, not as wildcard
+  [PASS] Search: stacked DROP TABLE text is harmless
+  [PASS] schemes table unchanged after injection attempts
+
+## Scheme retrieval (Statement) and pagination (PreparedStatement)
+  [PASS] Active schemes in database: 28
+  [PASS] Page 1 has 10 rows
+  [PASS] Page 2 shows different schemes
+  [PASS] Category summary (Statement + GROUP BY) returned rows
+  [PASS] Scheme details loaded for id 3
+  [PASS] Unknown scheme id returns no details
+
+## Scheme searching (LIKE ? with parameter binding)
+  [PASS] Search 'kisan' found 3 matching scheme(s), case-insensitive
+  [PASS] Search with no match returns empty list
+  [PASS] Empty search rejected  -> "Please type part of a scheme name to search."
+
+## Eligibility calculation and descending sort
+  [PASS] One result per active scheme (28)
+  [PASS] Results sorted by eligibility % descending
+  [PASS] Every percentage is between 0 and 100 (or N/A)
+  [PASS] Status of every DB result follows its mandatory criteria
+      1. AICTE Pragati Scholarship Scheme for Girls - 100% ELIGIBLE
+      2. Ayushman Bharat PM-JAY - 100% ELIGIBLE
+      3. Central Sector Scheme of Scholarship for College Students - 100% ELIGIBLE
+      4. National Apprenticeship Promotion Scheme (NAPS) - 100% ELIGIBLE
+      5. Post-Matric Scholarship for SC/ST/OBC Students - 100% ELIGIBLE
+
+## Mandatory eligibility failure (rule logic)
+  [PASS] 3 of 4 met but mandatory Occupation failed -> NOT ELIGIBLE at 75%
+  [PASS] All mandatory met -> ELIGIBLE at 100%
+  [PASS] Missing value -> INSUFFICIENT DATA (not counted as met)
+  [PASS] No stored rules -> INSUFFICIENT DATA with N/A percentage
+  [PASS] Rules sharing a named group are alternatives (OR) and count as one criterion
+  [PASS] Sort: 100% first, N/A last, ties ordered ELIGIBLE > INSUFFICIENT > NOT ELIGIBLE
+  [PASS] Tie at 75%: INSUFFICIENT DATA ranked above NOT ELIGIBLE
+
+## Saving schemes (multiple selection)
+  [PASS] Input '1, 2,3, 2' parsed to [1, 2, 3] (duplicates ignored)
+  [PASS] Out-of-range scheme number rejected  -> "Number 9 is not in the list (valid: 1-3)."
+  [PASS] Non-numeric scheme number rejected  -> "'one' is not a number."
+  [PASS] Saved 3 scheme(s)
+
+## Duplicate saving prevention
+  [PASS] Second save reported ALREADY SAVED
+  [PASS] Primary key (user_id, scheme_id) blocks a direct duplicate INSERT
+
+## Viewing saved schemes
+  [PASS] Saved list has 3 row(s)
+  [PASS] Each saved row has name, category, status/percentage and saved_at
+
+## Ownership: users cannot see or delete another user's saved schemes
+  [PASS] User B sees none of user A's saved schemes
+  [PASS] User B cannot delete user A's saved scheme
+  [PASS] User A's saved schemes untouched
+
+## Removing saved schemes
+  [PASS] Removed one saved scheme
+  [PASS] Removing it again affects 0 rows
+  [PASS] Saved list shrank by one
+
+## Profile update and recalculated eligibility
+  [PASS] Name and profile updated in MySQL
+  [PASS] Eligibility recalculated with the new profile (ranking changed)
+  [PASS] Invalid age on update rejected  -> "Age must be between 1 and 120."
+  [PASS] Unknown occupation code rejected  -> "'ASTRONAUT' is not a valid value for OCCUPATION."
+
+## Password change
+  [PASS] Wrong current password rejected  -> "Current password is incorrect."
+  [PASS] Too-short new password rejected  -> "Password must be at least 8 characters."
+  [PASS] Login works with the new password
+  [PASS] Old password no longer works  -> "Invalid username or password."
+
+## Invalid menu input and logout (scripted dashboard session)
+  [PASS] Non-numeric and out-of-range menu choices are rejected and re-prompted
+  [PASS] Logout (9) ends the dashboard session and returns to the caller (main menu)
+  [PASS] Fresh session after logout has no remembered scheme list
+
+## Cleanup of temporary accounts
+  [PASS] Deleted 2 temporary account(s); their profiles/saved rows cascade-deleted
+===========================
+RESULT: 68 passed, 0 failed

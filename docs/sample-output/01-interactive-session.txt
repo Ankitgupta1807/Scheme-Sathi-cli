@@ -1,0 +1,873 @@
+==================================================
+   SchemeSathi CLI - Government Scheme Finder
+   Java + JDBC + MySQL Connector/J
+==================================================
+JDBC stack : Java CLI -> JDBC API 4.2 -> MySQL Connector/J mysql-connector-j-9.7.0 (Revision: 0aade1f13bcc98faf7dda5c02e782481eb291f62) -> MySQL 8.0.46-shim
+JDBC URL   : jdbc:mysql://127.0.0.1:33306/scheme_sathi  (catalog: scheme_sathi)
+Config from: environment variables only
+
+========== MAIN MENU ==========
+1. Sign In
+2. Register
+3. Exit
+Enter your choice: 7
+  Invalid choice '7'. Please enter a number from 1 to 3.
+Enter your choice: 2
+
+========== REGISTER ==========
+All fields are required. Your profile is used only to match you with schemes.
+1. Name: 
+  Name cannot be empty.
+1. Name: Asha Verma
+2. Age (years): twenty
+  Age must be a whole number, e.g. 21.
+2. Age (years): 21
+3. Occupation:
+   1. Student
+   2. Farmer
+   3. Job seeker
+   4. Business owner
+   5. Self-employed
+   6. Worker / artisan
+   7. Salaried employee
+   8. Homemaker
+   9. Senior citizen (retired)
+   10. Other
+Choose 1-10: 1
+4. Annual family income (Rs): -500
+  Income cannot be negative.
+4. Annual family income (Rs): 2,40,000
+5. Do you belong to a notified minority community? (Y/N): N
+6. Gender:
+   1. Female
+   2. Male
+   3. Other
+Choose 1-3: 1
+7. Highest education level:
+   1. Below Class 10
+   2. Class 10 / 12
+   3. Diploma / ITI
+   4. Undergraduate
+   5. Postgraduate
+   6. Doctorate
+Choose 1-6: 4
+8. Person with benchmark disability (40% or more)? (Y/N): N
+9. Username (your e-mail): asha@example.com
+10. Password (min 8 characters): *******
+11. Confirm Password: *******
+  Password must be at least 8 characters.
+10. Password (min 8 characters): *********
+11. Confirm Password: *********
+  Password and confirm password do not match. Please try again.
+10. Password (min 8 characters): *********
+11. Confirm Password: *********
+Registration successful (user id 1). You can now sign in as asha@example.com.
+
+========== MAIN MENU ==========
+1. Sign In
+2. Register
+3. Exit
+Enter your choice: 2
+
+========== REGISTER ==========
+All fields are required. Your profile is used only to match you with schemes.
+1. Name: Ravi Kumar
+2. Age (years): 45
+3. Occupation:
+   1. Student
+   2. Farmer
+   3. Job seeker
+   4. Business owner
+   5. Self-employed
+   6. Worker / artisan
+   7. Salaried employee
+   8. Homemaker
+   9. Senior citizen (retired)
+   10. Other
+Choose 1-10: 2
+4. Annual family income (Rs): 90000
+5. Do you belong to a notified minority community? (Y/N): N
+6. Gender:
+   1. Female
+   2. Male
+   3. Other
+Choose 1-3: 2
+7. Highest education level:
+   1. Below Class 10
+   2. Class 10 / 12
+   3. Diploma / ITI
+   4. Undergraduate
+   5. Postgraduate
+   6. Doctorate
+Choose 1-6: 1
+8. Person with benchmark disability (40% or more)? (Y/N): N
+9. Username (your e-mail): ASHA@example.com
+  Username 'asha@example.com' is already registered. Please choose another.
+9. Username (your e-mail): ravi@example.com
+10. Password (min 8 characters): *********
+11. Confirm Password: *********
+Registration successful (user id 2). You can now sign in as ravi@example.com.
+
+========== MAIN MENU ==========
+1. Sign In
+2. Register
+3. Exit
+Enter your choice: 1
+
+========== SIGN IN ==========
+Username (e-mail): asha@example.com
+Password: **********
+  [LOGIN FAILED] Invalid username or password.
+
+========== MAIN MENU ==========
+1. Sign In
+2. Register
+3. Exit
+Enter your choice: 1
+
+========== SIGN IN ==========
+Username (e-mail): ' OR '1'='1
+Password: ***********
+  [LOGIN FAILED] Invalid username or password.
+
+========== MAIN MENU ==========
+1. Sign In
+2. Register
+3. Exit
+Enter your choice: 1
+
+========== SIGN IN ==========
+Username (e-mail): asha@example.com
+Password: *********
+Login successful. Welcome, Asha Verma!
+
+========== DASHBOARD - Asha Verma (asha@example.com) ==========
+1. Check My Eligibility
+2. View All Schemes
+3. Search Schemes
+4. Save a Scheme
+5. View Saved Schemes
+6. View Scheme Details
+7. Update My Profile
+8. Change Password
+9. Logout
+Enter your choice: 1
+
+========== ELIGIBILITY RESULTS ==========
+Profile used: Age 21 | Occupation Student | Income Rs 2,40,000 | Minority No
+              Gender Female | Education Undergraduate | Disability No
+
+No.  Scheme Name                                         Eligibility  Status
+------------------------------------------------------------------------------------------------
+1.   AICTE Pragati Scholarship Scheme for Girls                 100%  ELIGIBLE
+     5 of 5 criteria met
+2.   Ayushman Bharat PM-JAY                                     100%  ELIGIBLE
+     1 of 1 criterion met
+3.   Central Sector Scheme of Scholarship for College ...       100%  ELIGIBLE
+     4 of 4 criteria met
+4.   National Apprenticeship Promotion Scheme (NAPS)            100%  ELIGIBLE
+     3 of 3 criteria met
+5.   Post-Matric Scholarship for SC/ST/OBC Students             100%  ELIGIBLE
+     4 of 4 criteria met
+6.   Pradhan Mantri Awas Yojana - Urban (PMAY-U)                100%  ELIGIBLE
+     2 of 2 criteria met
+7.   Pradhan Mantri Kaushal Vikas Yojana (PMKVY 4.0)            100%  ELIGIBLE
+     2 of 2 criteria met
+8.   Lakhpati Didi Initiative                                    75%  NOT ELIGIBLE
+     3 of 4 criteria met | Failed: Occupation: Homemaker or Self-employed or Worker / artisan
+9.   Pradhan Mantri Matru Vandana Yojana (PMMVY)                 75%  NOT ELIGIBLE
+     3 of 4 criteria met | Failed: Occupation: Homemaker or Worker / artisan or Self-employed...
+10.  Pradhan Mantri Ujjwala Yojana (PMUY 2.0)                    75%  NOT ELIGIBLE
+     3 of 4 criteria met | Failed: Occupation: Homemaker or Worker / artisan or Other
+11.  NDFDC Concessional Loans for Divyangjan                     67%  NOT ELIGIBLE
+     2 of 3 criteria met | Failed: Person with benchmark disability (40% or more)
+12.  PM Matsya Sampada Yojana (PMMSY)                            67%  NOT ELIGIBLE
+     2 of 3 criteria met | Failed: Occupation: Farmer or Worker / artisan or Self-employed
+13.  PM SVANidhi (Street Vendor's AtmaNirbhar Nidhi)             67%  NOT ELIGIBLE
+     2 of 3 criteria met | Failed: Occupation: Worker / artisan or Self-employed or Other
+14.  PM Vishwakarma Scheme                                       67%  NOT ELIGIBLE
+     2 of 3 criteria met | Failed: Occupation: Worker / artisan or Self-employed or Job seeke...
+15.  PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)                67%  NOT ELIGIBLE
+     2 of 3 criteria met | Failed: Occupation: Farmer (farmer-only flag in the legacy data)
+16.  Prime Minister's Employment Generation Programme ...        67%  NOT ELIGIBLE
+     2 of 3 criteria met | Failed: Occupation: Business owner or Job seeker or Self-employed
+17.  ADIP Scheme (Assistance to Disabled Persons)                50%  NOT ELIGIBLE
+     1 of 2 criteria met | Failed: Person with benchmark disability (40% or more)
+18.  Atal Pension Yojana (APY)                                   50%  NOT ELIGIBLE
+     1 of 2 criteria met | Failed: Occupation: Worker / artisan or Self-employed or Farmer or...
+19.  Kisan Credit Card (KCC) Scheme                              50%  NOT ELIGIBLE
+     1 of 2 criteria met | Failed: Occupation: Farmer (farmer-only flag in the legacy data)
+20.  PM Fasal Bima Yojana (PMFBY)                                50%  NOT ELIGIBLE
+     1 of 2 criteria met | Failed: Occupation: Farmer (farmer-only flag in the legacy data)
+21.  PM-KUSUM (Pradhan Mantri Kisan Urja Suraksha)               50%  NOT ELIGIBLE
+     1 of 2 criteria met | Failed: Occupation: Farmer (farmer-only flag in the legacy data)
+22.  Pradhan Mantri MUDRA Yojana (PMMY)                          50%  NOT ELIGIBLE
+     1 of 2 criteria met | Failed: Occupation: Business owner or Self-employed or Job seeker ...
+23.  Stand-Up India Scheme                                       50%  NOT ELIGIBLE
+     1 of 2 criteria met | Failed: Occupation: Business owner or Self-employed or Homemaker
+24.  Sukanya Samriddhi Yojana (SSY)                              50%  NOT ELIGIBLE
+     1 of 2 criteria met | Failed: Age between 0 and 10 years
+25.  Begum Hazrat Mahal National Scholarship                     33%  NOT ELIGIBLE
+     2 of 6 criteria met | Failed: Age between 13 and 20 years; Annual family income up to ₹2...
+26.  Pradhan Mantri Awas Yojana - Gramin (PMAY-G)                33%  NOT ELIGIBLE
+     1 of 3 criteria met | Failed: Annual family income up to ₹1,50,000; Occupation: Worker /...
+27.  National Social Assistance Programme (NSAP - Old ...         0%  NOT ELIGIBLE
+     0 of 3 criteria met | Failed: Age between 60 and 100 years; Annual family income up to ₹...
+28.  Rashtriya Vayoshri Yojana (RVY)                              0%  NOT ELIGIBLE
+     0 of 3 criteria met | Failed: Age between 60 and 100 years; Annual family income up to ₹...
+------------------------------------------------------------------------------------------------
+Eligible: 7   Insufficient data: 0   Not eligible: 21   (total 28 schemes)
+How to read this: Eligibility % = stored criteria you meet / stored criteria for the scheme.
+  ELIGIBLE          - every mandatory criterion is met.
+  NOT ELIGIBLE      - at least one mandatory criterion failed (the % shows how close you are).
+  INSUFFICIENT DATA - a criterion could not be checked (missing profile data or no stored rules).
+IMPORTANT: the percentage is a recommendation indicator only - it is NOT an official government
+approval. Always confirm eligibility on the official portal before applying.
+Some rules are marked in the database as not yet verified against the official guidelines.
+Enter a result number for the full explanation, S to save schemes, or press Enter for the dashboard: 8
+
+========== WHY? - Lakhpati Didi Initiative ==========
+Status     : NOT ELIGIBLE
+Eligibility: 75% (3 of 4 stored criteria met)
+  [SATISFIED]   Age between 18 and 60 years  (mandatory)
+                Your value: 21
+  [SATISFIED]   Annual family income up to ₹3,00,000  (mandatory)
+                Your value: Rs 2,40,000
+  [FAILED]      Occupation: Homemaker or Self-employed or Worker / artisan  (mandatory)
+                Your value: Student
+  [SATISFIED]   Female applicants only  (mandatory)
+                Your value: Female
+A mandatory criterion failed, so you are NOT eligible according to the stored rules.
+Note: these rules are stored as NOT YET VERIFIED against the official guideline.
+Official application URL: https://aajeevika.gov.in/
+Enter a result number for the full explanation, S to save schemes, or press Enter for the dashboard: S
+Enter scheme numbers to save (e.g. 1, 2, 3) or press Enter to cancel: 1, 2, 3
+  [SAVED]          AICTE Pragati Scholarship Scheme for Girls
+  [SAVED]          Ayushman Bharat PM-JAY
+  [SAVED]          Central Sector Scheme of Scholarship for College Students
+Enter a result number for the full explanation, S to save schemes, or press Enter for the dashboard: 
+
+========== DASHBOARD - Asha Verma (asha@example.com) ==========
+1. Check My Eligibility
+2. View All Schemes
+3. Search Schemes
+4. Save a Scheme
+5. View Saved Schemes
+6. View Scheme Details
+7. Update My Profile
+8. Change Password
+9. Logout
+Enter your choice: 4
+
+========== SAVE A SCHEME - from: Eligibility results ==========
+  1.   AICTE Pragati Scholarship Scheme for Girls
+  2.   Ayushman Bharat PM-JAY
+  3.   Central Sector Scheme of Scholarship for College Students
+  4.   National Apprenticeship Promotion Scheme (NAPS)
+  5.   Post-Matric Scholarship for SC/ST/OBC Students
+  6.   Pradhan Mantri Awas Yojana - Urban (PMAY-U)
+  7.   Pradhan Mantri Kaushal Vikas Yojana (PMKVY 4.0)
+  8.   Lakhpati Didi Initiative
+  9.   Pradhan Mantri Matru Vandana Yojana (PMMVY)
+  10.  Pradhan Mantri Ujjwala Yojana (PMUY 2.0)
+  11.  NDFDC Concessional Loans for Divyangjan
+  12.  PM Matsya Sampada Yojana (PMMSY)
+  13.  PM SVANidhi (Street Vendor's AtmaNirbhar Nidhi)
+  14.  PM Vishwakarma Scheme
+  15.  PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)
+  16.  Prime Minister's Employment Generation Programme (PMEGP)
+  17.  ADIP Scheme (Assistance to Disabled Persons)
+  18.  Atal Pension Yojana (APY)
+  19.  Kisan Credit Card (KCC) Scheme
+  20.  PM Fasal Bima Yojana (PMFBY)
+  21.  PM-KUSUM (Pradhan Mantri Kisan Urja Suraksha)
+  22.  Pradhan Mantri MUDRA Yojana (PMMY)
+  23.  Stand-Up India Scheme
+  24.  Sukanya Samriddhi Yojana (SSY)
+  25.  Begum Hazrat Mahal National Scholarship
+  26.  Pradhan Mantri Awas Yojana - Gramin (PMAY-G)
+  27.  National Social Assistance Programme (NSAP - Old Age Pension)
+  28.  Rashtriya Vayoshri Yojana (RVY)
+Enter scheme numbers to save (e.g. 1, 2, 3) or press Enter to cancel: 2, 3, 40
+  Number 40 is not in the list (valid: 1-28). Nothing was saved.
+
+========== DASHBOARD - Asha Verma (asha@example.com) ==========
+1. Check My Eligibility
+2. View All Schemes
+3. Search Schemes
+4. Save a Scheme
+5. View Saved Schemes
+6. View Scheme Details
+7. Update My Profile
+8. Change Password
+9. Logout
+Enter your choice: 4
+
+========== SAVE A SCHEME - from: Eligibility results ==========
+  1.   AICTE Pragati Scholarship Scheme for Girls
+  2.   Ayushman Bharat PM-JAY
+  3.   Central Sector Scheme of Scholarship for College Students
+  4.   National Apprenticeship Promotion Scheme (NAPS)
+  5.   Post-Matric Scholarship for SC/ST/OBC Students
+  6.   Pradhan Mantri Awas Yojana - Urban (PMAY-U)
+  7.   Pradhan Mantri Kaushal Vikas Yojana (PMKVY 4.0)
+  8.   Lakhpati Didi Initiative
+  9.   Pradhan Mantri Matru Vandana Yojana (PMMVY)
+  10.  Pradhan Mantri Ujjwala Yojana (PMUY 2.0)
+  11.  NDFDC Concessional Loans for Divyangjan
+  12.  PM Matsya Sampada Yojana (PMMSY)
+  13.  PM SVANidhi (Street Vendor's AtmaNirbhar Nidhi)
+  14.  PM Vishwakarma Scheme
+  15.  PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)
+  16.  Prime Minister's Employment Generation Programme (PMEGP)
+  17.  ADIP Scheme (Assistance to Disabled Persons)
+  18.  Atal Pension Yojana (APY)
+  19.  Kisan Credit Card (KCC) Scheme
+  20.  PM Fasal Bima Yojana (PMFBY)
+  21.  PM-KUSUM (Pradhan Mantri Kisan Urja Suraksha)
+  22.  Pradhan Mantri MUDRA Yojana (PMMY)
+  23.  Stand-Up India Scheme
+  24.  Sukanya Samriddhi Yojana (SSY)
+  25.  Begum Hazrat Mahal National Scholarship
+  26.  Pradhan Mantri Awas Yojana - Gramin (PMAY-G)
+  27.  National Social Assistance Programme (NSAP - Old Age Pension)
+  28.  Rashtriya Vayoshri Yojana (RVY)
+Enter scheme numbers to save (e.g. 1, 2, 3) or press Enter to cancel: 2, 6
+  [ALREADY SAVED]  Ayushman Bharat PM-JAY - not saved twice
+  [SAVED]          Pradhan Mantri Awas Yojana - Urban (PMAY-U)
+
+========== DASHBOARD - Asha Verma (asha@example.com) ==========
+1. Check My Eligibility
+2. View All Schemes
+3. Search Schemes
+4. Save a Scheme
+5. View Saved Schemes
+6. View Scheme Details
+7. Update My Profile
+8. Change Password
+9. Logout
+Enter your choice: 5
+
+========== MY SAVED SCHEMES (4) ==========
+No.  ID    Scheme Name                                    Match  Category            Saved on
+------------------------------------------------------------------------------------------------
+1.   18    Pradhan Mantri Awas Yojana - Urban (PMAY-U)     100%  Housing             18-Nov-2026 06:03
+     Status: ELIGIBLE | Apply: https://pmay-urban.gov.in/
+2.   17    Ayushman Bharat PM-JAY                          100%  Healthcare          18-Nov-2026 06:03
+     Status: ELIGIBLE | Apply: https://pmjay.gov.in/
+3.   7     Central Sector Scheme of Scholarship for Co...  100%  Education           18-Nov-2026 06:03
+     Status: ELIGIBLE | Apply: https://scholarships.gov.in/
+4.   8     AICTE Pragati Scholarship Scheme for Girls      100%  Education           18-Nov-2026 06:03
+     Status: ELIGIBLE | Apply: https://www.aicte-india.org/
+------------------------------------------------------------------------------------------------
+1. View Scheme Details
+2. Remove Saved Scheme
+3. Back to Dashboard
+Enter your choice: 1
+Enter the saved scheme number (1-4): 1
+
+========== SCHEME DETAILS ==========
+ID         : 18
+Name       : Pradhan Mantri Awas Yojana - Urban (PMAY-U) (PMAY-U)
+Category   : Housing   Level: CENTRAL
+Department : Ministry of Housing and Urban Affairs
+
+DESCRIPTION
+  PMAY-U addresses urban housing shortage among EWS, LIG, and MIG categories. Under the Credit
+  Linked Subsidy Scheme (CLSS) and Beneficiary Led Construction (BLC), eligible urban families
+  receive significant upfront central subsidies to ensure a pucca house with clean tap water,
+  toilet, and electricity.
+
+BENEFITS
+  - Interest subsidy of 6.5% for EWS/LIG loans up to ₹6 Lakh for a 20-year tenure.
+  - Direct central financial grant of ₹1.5 Lakh for building a home on self-owned land under
+    BLC.
+  - Mandatory female ownership or co-ownership to promote women empowerment.
+
+ELIGIBILITY CRITERIA
+  - Age between 18 and 70 years
+  - Annual family income up to ₹10,00,000
+
+REQUIRED DOCUMENTS
+  - Aadhaar Card (of all family members)
+  - Income Certificate (income certificate / Form 16 / salary slips)
+  - Bank Statement (past 6 months)
+  - Self-declaration / Affidavit (affidavit that no family member owns a pucca house in India)
+  - Property Documents / Sale Agreement (property documents / registered agreement of sale)
+
+Official application URL: https://pmay-urban.gov.in/  (PMAY Urban Official Portal)
+Note: this record is not yet marked as verified against the official page -
+      confirm the details on the official portal before applying.
+
+========== MY SAVED SCHEMES (4) ==========
+No.  ID    Scheme Name                                    Match  Category            Saved on
+------------------------------------------------------------------------------------------------
+1.   18    Pradhan Mantri Awas Yojana - Urban (PMAY-U)     100%  Housing             18-Nov-2026 06:03
+     Status: ELIGIBLE | Apply: https://pmay-urban.gov.in/
+2.   17    Ayushman Bharat PM-JAY                          100%  Healthcare          18-Nov-2026 06:03
+     Status: ELIGIBLE | Apply: https://pmjay.gov.in/
+3.   7     Central Sector Scheme of Scholarship for Co...  100%  Education           18-Nov-2026 06:03
+     Status: ELIGIBLE | Apply: https://scholarships.gov.in/
+4.   8     AICTE Pragati Scholarship Scheme for Girls      100%  Education           18-Nov-2026 06:03
+     Status: ELIGIBLE | Apply: https://www.aicte-india.org/
+------------------------------------------------------------------------------------------------
+1. View Scheme Details
+2. Remove Saved Scheme
+3. Back to Dashboard
+Enter your choice: 2
+Enter the saved scheme number (1-4): 2
+Remove 'Ayushman Bharat PM-JAY' from your saved schemes? (Y/N): Y
+  Removed.
+
+========== MY SAVED SCHEMES (3) ==========
+No.  ID    Scheme Name                                    Match  Category            Saved on
+------------------------------------------------------------------------------------------------
+1.   18    Pradhan Mantri Awas Yojana - Urban (PMAY-U)     100%  Housing             18-Nov-2026 06:03
+     Status: ELIGIBLE | Apply: https://pmay-urban.gov.in/
+2.   7     Central Sector Scheme of Scholarship for Co...  100%  Education           18-Nov-2026 06:03
+     Status: ELIGIBLE | Apply: https://scholarships.gov.in/
+3.   8     AICTE Pragati Scholarship Scheme for Girls      100%  Education           18-Nov-2026 06:03
+     Status: ELIGIBLE | Apply: https://www.aicte-india.org/
+------------------------------------------------------------------------------------------------
+1. View Scheme Details
+2. Remove Saved Scheme
+3. Back to Dashboard
+Enter your choice: 3
+
+========== DASHBOARD - Asha Verma (asha@example.com) ==========
+1. Check My Eligibility
+2. View All Schemes
+3. Search Schemes
+4. Save a Scheme
+5. View Saved Schemes
+6. View Scheme Details
+7. Update My Profile
+8. Change Password
+9. Logout
+Enter your choice: 2
+
+========== SCHEME CATEGORIES ==========
+  Agriculture                5 scheme(s)
+  Education                  4 scheme(s)
+  Employment                 1 scheme(s)
+  Business                   3 scheme(s)
+  Skill Development          3 scheme(s)
+  Healthcare                 1 scheme(s)
+  Housing                    2 scheme(s)
+  Women & Child              4 scheme(s)
+  Senior Citizens            3 scheme(s)
+  Disability Support         2 scheme(s)
+
+========== ALL SCHEMES - page 1 of 3 (28 schemes) ==========
+No.  ID    Scheme Name                                                Category
+------------------------------------------------------------------------------------------------
+1.   3     Kisan Credit Card (KCC) Scheme                             Agriculture
+2.   2     PM Fasal Bima Yojana (PMFBY)                               Agriculture
+3.   5     PM Matsya Sampada Yojana (PMMSY)                           Agriculture
+4.   1     PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)               Agriculture
+5.   4     PM-KUSUM (Pradhan Mantri Kisan Urja Suraksha)              Agriculture
+6.   8     AICTE Pragati Scholarship Scheme for Girls                 Education
+7.   9     Begum Hazrat Mahal National Scholarship                    Education
+8.   7     Central Sector Scheme of Scholarship for College Students  Education
+9.   6     Post-Matric Scholarship for SC/ST/OBC Students             Education
+10.  10    PM SVANidhi (Street Vendor's AtmaNirbhar Nidhi)            Employment
+------------------------------------------------------------------------------------------------
+[N] next  [P] previous  [S] save  [number] details  [Enter] dashboard: N
+
+========== ALL SCHEMES - page 2 of 3 (28 schemes) ==========
+No.  ID    Scheme Name                                                Category
+------------------------------------------------------------------------------------------------
+1.   11    Pradhan Mantri MUDRA Yojana (PMMY)                         Business
+2.   13    Prime Minister's Employment Generation Programme (PMEGP)   Business
+3.   12    Stand-Up India Scheme                                      Business
+4.   16    National Apprenticeship Promotion Scheme (NAPS)            Skill Development
+5.   14    PM Vishwakarma Scheme                                      Skill Development
+6.   15    Pradhan Mantri Kaushal Vikas Yojana (PMKVY 4.0)            Skill Development
+7.   17    Ayushman Bharat PM-JAY                                     Healthcare
+8.   19    Pradhan Mantri Awas Yojana - Gramin (PMAY-G)               Housing
+9.   18    Pradhan Mantri Awas Yojana - Urban (PMAY-U)                Housing
+10.  23    Lakhpati Didi Initiative                                   Women & Child
+------------------------------------------------------------------------------------------------
+[N] next  [P] previous  [S] save  [number] details  [Enter] dashboard: N
+
+========== ALL SCHEMES - page 3 of 3 (28 schemes) ==========
+No.  ID    Scheme Name                                                Category
+------------------------------------------------------------------------------------------------
+1.   22    Pradhan Mantri Matru Vandana Yojana (PMMVY)                Women & Child
+2.   20    Pradhan Mantri Ujjwala Yojana (PMUY 2.0)                   Women & Child
+3.   21    Sukanya Samriddhi Yojana (SSY)                             Women & Child
+4.   24    Atal Pension Yojana (APY)                                  Senior Citizens
+5.   25    National Social Assistance Programme (NSAP - Old Age Pe... Senior Citizens
+6.   26    Rashtriya Vayoshri Yojana (RVY)                            Senior Citizens
+7.   27    ADIP Scheme (Assistance to Disabled Persons)               Disability Support
+8.   28    NDFDC Concessional Loans for Divyangjan                    Disability Support
+------------------------------------------------------------------------------------------------
+[N] next  [P] previous  [S] save  [number] details  [Enter] dashboard: N
+  You are on the last page.
+
+========== ALL SCHEMES - page 3 of 3 (28 schemes) ==========
+No.  ID    Scheme Name                                                Category
+------------------------------------------------------------------------------------------------
+1.   22    Pradhan Mantri Matru Vandana Yojana (PMMVY)                Women & Child
+2.   20    Pradhan Mantri Ujjwala Yojana (PMUY 2.0)                   Women & Child
+3.   21    Sukanya Samriddhi Yojana (SSY)                             Women & Child
+4.   24    Atal Pension Yojana (APY)                                  Senior Citizens
+5.   25    National Social Assistance Programme (NSAP - Old Age Pe... Senior Citizens
+6.   26    Rashtriya Vayoshri Yojana (RVY)                            Senior Citizens
+7.   27    ADIP Scheme (Assistance to Disabled Persons)               Disability Support
+8.   28    NDFDC Concessional Loans for Divyangjan                    Disability Support
+------------------------------------------------------------------------------------------------
+[N] next  [P] previous  [S] save  [number] details  [Enter] dashboard: P
+
+========== ALL SCHEMES - page 2 of 3 (28 schemes) ==========
+No.  ID    Scheme Name                                                Category
+------------------------------------------------------------------------------------------------
+1.   11    Pradhan Mantri MUDRA Yojana (PMMY)                         Business
+2.   13    Prime Minister's Employment Generation Programme (PMEGP)   Business
+3.   12    Stand-Up India Scheme                                      Business
+4.   16    National Apprenticeship Promotion Scheme (NAPS)            Skill Development
+5.   14    PM Vishwakarma Scheme                                      Skill Development
+6.   15    Pradhan Mantri Kaushal Vikas Yojana (PMKVY 4.0)            Skill Development
+7.   17    Ayushman Bharat PM-JAY                                     Healthcare
+8.   19    Pradhan Mantri Awas Yojana - Gramin (PMAY-G)               Housing
+9.   18    Pradhan Mantri Awas Yojana - Urban (PMAY-U)                Housing
+10.  23    Lakhpati Didi Initiative                                   Women & Child
+------------------------------------------------------------------------------------------------
+[N] next  [P] previous  [S] save  [number] details  [Enter] dashboard: 
+
+========== DASHBOARD - Asha Verma (asha@example.com) ==========
+1. Check My Eligibility
+2. View All Schemes
+3. Search Schemes
+4. Save a Scheme
+5. View Saved Schemes
+6. View Scheme Details
+7. Update My Profile
+8. Change Password
+9. Logout
+Enter your choice: 3
+
+========== SEARCH SCHEMES ==========
+Enter part of the scheme name: kisan
+3 scheme(s) match 'kisan':
+No.  ID    Scheme Name                                                Category
+------------------------------------------------------------------------------------------------
+1.   3     Kisan Credit Card (KCC) Scheme                             Agriculture
+2.   1     PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)               Agriculture
+3.   4     PM-KUSUM (Pradhan Mantri Kisan Urja Suraksha)              Agriculture
+------------------------------------------------------------------------------------------------
+[S] save  [number] details  [Enter] dashboard: 
+
+========== DASHBOARD - Asha Verma (asha@example.com) ==========
+1. Check My Eligibility
+2. View All Schemes
+3. Search Schemes
+4. Save a Scheme
+5. View Saved Schemes
+6. View Scheme Details
+7. Update My Profile
+8. Change Password
+9. Logout
+Enter your choice: 3
+
+========== SEARCH SCHEMES ==========
+Enter part of the scheme name: ' OR 1=1 --
+No schemes match '' OR 1=1 --'.
+
+========== DASHBOARD - Asha Verma (asha@example.com) ==========
+1. Check My Eligibility
+2. View All Schemes
+3. Search Schemes
+4. Save a Scheme
+5. View Saved Schemes
+6. View Scheme Details
+7. Update My Profile
+8. Change Password
+9. Logout
+Enter your choice: 6
+Enter the Scheme ID (shown in the ID column of the lists): abc
+  'abc' is not a valid scheme ID.
+
+========== DASHBOARD - Asha Verma (asha@example.com) ==========
+1. Check My Eligibility
+2. View All Schemes
+3. Search Schemes
+4. Save a Scheme
+5. View Saved Schemes
+6. View Scheme Details
+7. Update My Profile
+8. Change Password
+9. Logout
+Enter your choice: 6
+Enter the Scheme ID (shown in the ID column of the lists): 17
+
+========== SCHEME DETAILS ==========
+ID         : 17
+Name       : Ayushman Bharat PM-JAY (PM-JAY)
+Category   : Healthcare   Level: CENTRAL
+Department : National Health Authority (NHA)
+
+DESCRIPTION
+  Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (PM-JAY) is the world’s largest
+  government-funded health assurance scheme. It provides a health cover of ₹5,00,000 per family
+  per year across over 27,000 empanelled public and private hospitals nationwide, covering all
+  pre-existing conditions from Day 1.
+
+BENEFITS
+  - ₹5 Lakh cover per family per year with no restriction on family size, age, or gender.
+  - Covers 1,949 medical and surgical procedures including oncology, cardiology, neurosurgery,
+    and intensive care.
+  - All medical examination, treatment, consultation, medicines, and post-hospitalization
+    expenses (15 days) included.
+
+ELIGIBILITY CRITERIA
+  - Annual family income up to ₹2,50,000
+
+REQUIRED DOCUMENTS
+  - Aadhaar Card
+  - Ration Card (or NFSA proof / SECC database match)
+  - Mobile Number linked to Aadhaar (active mobile number for e-KYC)
+
+Official application URL: https://pmjay.gov.in/  (National Health Authority Portal)
+Note: this record is not yet marked as verified against the official page -
+      confirm the details on the official portal before applying.
+
+========== DASHBOARD - Asha Verma (asha@example.com) ==========
+1. Check My Eligibility
+2. View All Schemes
+3. Search Schemes
+4. Save a Scheme
+5. View Saved Schemes
+6. View Scheme Details
+7. Update My Profile
+8. Change Password
+9. Logout
+Enter your choice: 7
+
+========== UPDATE MY PROFILE ==========
+Press Enter to keep the value shown in [brackets].
+Name [Asha Verma, Enter to keep]: 
+Age (years) [21, Enter to keep]: 45
+Occupation:
+   1. Student  (current)
+   2. Farmer
+   3. Job seeker
+   4. Business owner
+   5. Self-employed
+   6. Worker / artisan
+   7. Salaried employee
+   8. Homemaker
+   9. Senior citizen (retired)
+   10. Other
+Choose 1-10 [Student, Enter to keep]: 2
+Annual family income (Rs) [Rs 2,40,000, Enter to keep]: 90000
+Minority community (Y/N) [No, Enter to keep]: Y
+Gender:
+   1. Female  (current)
+   2. Male
+   3. Other
+Choose 1-3 [Female, Enter to keep]: 
+Highest education level:
+   1. Below Class 10
+   2. Class 10 / 12
+   3. Diploma / ITI
+   4. Undergraduate  (current)
+   5. Postgraduate
+   6. Doctorate
+Choose 1-6 [Undergraduate, Enter to keep]: 
+Person with benchmark disability (40% or more) (Y/N) [No, Enter to keep]: 
+Profile updated successfully. Recalculating your eligibility...
+
+========== ELIGIBILITY RESULTS ==========
+Profile used: Age 45 | Occupation Farmer | Income Rs 90,000 | Minority Yes
+              Gender Female | Education Undergraduate | Disability No
+
+No.  Scheme Name                                         Eligibility  Status
+------------------------------------------------------------------------------------------------
+1.   Ayushman Bharat PM-JAY                                     100%  ELIGIBLE
+     1 of 1 criterion met
+2.   Kisan Credit Card (KCC) Scheme                             100%  ELIGIBLE
+     2 of 2 criteria met
+3.   PM Fasal Bima Yojana (PMFBY)                               100%  ELIGIBLE
+     2 of 2 criteria met
+4.   PM Matsya Sampada Yojana (PMMSY)                           100%  ELIGIBLE
+     3 of 3 criteria met
+5.   PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)               100%  ELIGIBLE
+     3 of 3 criteria met
+6.   PM-KUSUM (Pradhan Mantri Kisan Urja Suraksha)              100%  ELIGIBLE
+     2 of 2 criteria met
+7.   Pradhan Mantri Awas Yojana - Gramin (PMAY-G)               100%  ELIGIBLE
+     3 of 3 criteria met
+8.   Pradhan Mantri Awas Yojana - Urban (PMAY-U)                100%  ELIGIBLE
+     2 of 2 criteria met
+9.   Lakhpati Didi Initiative                                    75%  NOT ELIGIBLE
+     3 of 4 criteria met | Failed: Occupation: Homemaker or Self-employed or Worker / artisan
+10.  Pradhan Mantri Matru Vandana Yojana (PMMVY)                 75%  NOT ELIGIBLE
+     3 of 4 criteria met | Failed: Occupation: Homemaker or Worker / artisan or Self-employed...
+11.  Pradhan Mantri Ujjwala Yojana (PMUY 2.0)                    75%  NOT ELIGIBLE
+     3 of 4 criteria met | Failed: Occupation: Homemaker or Worker / artisan or Other
+12.  PM SVANidhi (Street Vendor's AtmaNirbhar Nidhi)             67%  NOT ELIGIBLE
+     2 of 3 criteria met | Failed: Occupation: Worker / artisan or Self-employed or Other
+13.  PM Vishwakarma Scheme                                       67%  NOT ELIGIBLE
+     2 of 3 criteria met | Failed: Occupation: Worker / artisan or Self-employed or Job seeke...
+14.  Prime Minister's Employment Generation Programme ...        67%  NOT ELIGIBLE
+     2 of 3 criteria met | Failed: Occupation: Business owner or Job seeker or Self-employed
+15.  AICTE Pragati Scholarship Scheme for Girls                  60%  NOT ELIGIBLE
+     3 of 5 criteria met | Failed: Age between 16 and 28 years; Occupation: Student
+16.  ADIP Scheme (Assistance to Disabled Persons)                50%  NOT ELIGIBLE
+     1 of 2 criteria met | Failed: Person with benchmark disability (40% or more)
+17.  Atal Pension Yojana (APY)                                   50%  NOT ELIGIBLE
+     1 of 2 criteria met | Failed: Age between 18 and 40 years
+18.  Begum Hazrat Mahal National Scholarship                     50%  NOT ELIGIBLE
+     3 of 6 criteria met | Failed: Age between 13 and 20 years; Occupation: Student; Educatio...
+19.  Central Sector Scheme of Scholarship for College ...        50%  NOT ELIGIBLE
+     2 of 4 criteria met | Failed: Age between 17 and 25 years; Occupation: Student
+20.  Post-Matric Scholarship for SC/ST/OBC Students              50%  NOT ELIGIBLE
+     2 of 4 criteria met | Failed: Age between 15 and 35 years; Occupation: Student or Job se...
+21.  Pradhan Mantri Kaushal Vikas Yojana (PMKVY 4.0)             50%  NOT ELIGIBLE
+     1 of 2 criteria met | Failed: Occupation: Job seeker or Student or Worker / artisan or O...
+22.  Pradhan Mantri MUDRA Yojana (PMMY)                          50%  NOT ELIGIBLE
+     1 of 2 criteria met | Failed: Occupation: Business owner or Self-employed or Job seeker ...
+23.  Stand-Up India Scheme                                       50%  NOT ELIGIBLE
+     1 of 2 criteria met | Failed: Occupation: Business owner or Self-employed or Homemaker
+24.  Sukanya Samriddhi Yojana (SSY)                              50%  NOT ELIGIBLE
+     1 of 2 criteria met | Failed: Age between 0 and 10 years
+25.  National Apprenticeship Promotion Scheme (NAPS)             33%  NOT ELIGIBLE
+     1 of 3 criteria met | Failed: Age between 16 and 35 years; Occupation: Student or Job se...
+26.  National Social Assistance Programme (NSAP - Old ...        33%  NOT ELIGIBLE
+     1 of 3 criteria met | Failed: Age between 60 and 100 years; Occupation: Senior citizen o...
+27.  NDFDC Concessional Loans for Divyangjan                     33%  NOT ELIGIBLE
+     1 of 3 criteria met | Failed: Occupation: Job seeker or Business owner or Self-employed ...
+28.  Rashtriya Vayoshri Yojana (RVY)                             33%  NOT ELIGIBLE
+     1 of 3 criteria met | Failed: Age between 60 and 100 years; Occupation: Senior citizen o...
+------------------------------------------------------------------------------------------------
+Eligible: 8   Insufficient data: 0   Not eligible: 20   (total 28 schemes)
+How to read this: Eligibility % = stored criteria you meet / stored criteria for the scheme.
+  ELIGIBLE          - every mandatory criterion is met.
+  NOT ELIGIBLE      - at least one mandatory criterion failed (the % shows how close you are).
+  INSUFFICIENT DATA - a criterion could not be checked (missing profile data or no stored rules).
+IMPORTANT: the percentage is a recommendation indicator only - it is NOT an official government
+approval. Always confirm eligibility on the official portal before applying.
+Some rules are marked in the database as not yet verified against the official guidelines.
+Enter a result number for the full explanation, S to save schemes, or press Enter for the dashboard: 
+
+========== DASHBOARD - Asha Verma (asha@example.com) ==========
+1. Check My Eligibility
+2. View All Schemes
+3. Search Schemes
+4. Save a Scheme
+5. View Saved Schemes
+6. View Scheme Details
+7. Update My Profile
+8. Change Password
+9. Logout
+Enter your choice: 8
+
+========== CHANGE PASSWORD ==========
+Current password: *********
+New password (min 8 characters): *********
+Confirm new password: *********
+  [NOT CHANGED] Current password is incorrect.
+
+========== DASHBOARD - Asha Verma (asha@example.com) ==========
+1. Check My Eligibility
+2. View All Schemes
+3. Search Schemes
+4. Save a Scheme
+5. View Saved Schemes
+6. View Scheme Details
+7. Update My Profile
+8. Change Password
+9. Logout
+Enter your choice: 8
+
+========== CHANGE PASSWORD ==========
+Current password: *********
+New password (min 8 characters): *********
+Confirm new password: *********
+Password changed successfully.
+
+========== DASHBOARD - Asha Verma (asha@example.com) ==========
+1. Check My Eligibility
+2. View All Schemes
+3. Search Schemes
+4. Save a Scheme
+5. View Saved Schemes
+6. View Scheme Details
+7. Update My Profile
+8. Change Password
+9. Logout
+Enter your choice: x
+  Invalid choice 'x'. Please enter a number from 1 to 9.
+Enter your choice: 9
+You have been logged out.
+
+========== MAIN MENU ==========
+1. Sign In
+2. Register
+3. Exit
+Enter your choice: 1
+
+========== SIGN IN ==========
+Username (e-mail): asha@example.com
+Password: *********
+  [LOGIN FAILED] Invalid username or password.
+
+========== MAIN MENU ==========
+1. Sign In
+2. Register
+3. Exit
+Enter your choice: 1
+
+========== SIGN IN ==========
+Username (e-mail): asha@example.com
+Password: *********
+Login successful. Welcome, Asha Verma!
+
+========== DASHBOARD - Asha Verma (asha@example.com) ==========
+1. Check My Eligibility
+2. View All Schemes
+3. Search Schemes
+4. Save a Scheme
+5. View Saved Schemes
+6. View Scheme Details
+7. Update My Profile
+8. Change Password
+9. Logout
+Enter your choice: 5
+
+========== MY SAVED SCHEMES (3) ==========
+No.  ID    Scheme Name                                    Match  Category            Saved on
+------------------------------------------------------------------------------------------------
+1.   18    Pradhan Mantri Awas Yojana - Urban (PMAY-U)     100%  Housing             18-Nov-2026 06:03
+     Status: ELIGIBLE | Apply: https://pmay-urban.gov.in/
+2.   7     Central Sector Scheme of Scholarship for Co...   50%  Education           18-Nov-2026 06:03
+     Status: NOT ELIGIBLE | Apply: https://scholarships.gov.in/
+3.   8     AICTE Pragati Scholarship Scheme for Girls       60%  Education           18-Nov-2026 06:03
+     Status: NOT ELIGIBLE | Apply: https://www.aicte-india.org/
+------------------------------------------------------------------------------------------------
+1. View Scheme Details
+2. Remove Saved Scheme
+3. Back to Dashboard
+Enter your choice: 3
+
+========== DASHBOARD - Asha Verma (asha@example.com) ==========
+1. Check My Eligibility
+2. View All Schemes
+3. Search Schemes
+4. Save a Scheme
+5. View Saved Schemes
+6. View Scheme Details
+7. Update My Profile
+8. Change Password
+9. Logout
+Enter your choice: 9
+You have been logged out.
+
+========== MAIN MENU ==========
+1. Sign In
+2. Register
+3. Exit
+Enter your choice: 3
+Closing SchemeSathi CLI...
+Database resources released. Goodbye!

@@ -1,0 +1,62 @@
+### A. MySQL not reachable at start-up (DB_PORT pointing at a closed port)
+
+==================================================
+   SchemeSathi CLI - Government Scheme Finder
+   Java + JDBC + MySQL Connector/J
+==================================================
+[ERROR] Cannot connect to the database.
+        Communications link failure
+
+The last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.
+        SQLState 08S01, error code 0
+        Check that MySQL is running and that DB_HOST / DB_PORT / DB_NAME /
+        DB_USER / DB_PASSWORD are correct (README.md, 'Database configuration').
+exit=1
+
+### B. Missing configuration (DB_USER not set anywhere)
+
+==================================================
+   SchemeSathi CLI - Government Scheme Finder
+   Java + JDBC + MySQL Connector/J
+==================================================
+[CONFIGURATION ERROR] Missing configuration 'DB_USER'. Set it as an environment variable or in a .env file (see README.md, section 'Database configuration').
+exit=1
+
+### C. MySQL stopped while a user is signed in (option 2 pressed after the server went down)
+
+Password: **********
+Login successful. Welcome, Meera Das!
+
+========== DASHBOARD - Meera Das (meera@example.com) ==========
+1. Check My Eligibility
+2. View All Schemes
+3. Search Schemes
+4. Save a Scheme
+5. View Saved Schemes
+6. View Scheme Details
+7. Update My Profile
+8. Change Password
+9. Logout
+Enter your choice: 2
+
+========== SCHEME CATEGORIES ==========
+
+  [DATABASE ERROR] Communications link failure
+
+The last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.
+  (SQLState 08S01, error code 0). Check that MySQL is running and try again.
+
+========== DASHBOARD - Meera Das (meera@example.com) ==========
+1. Check My Eligibility
+2. View All Schemes
+3. Search Schemes
+4. Save a Scheme
+5. View Saved Schemes
+6. View Scheme Details
+7. Update My Profile
+8. Change Password
+9. Logout
+Enter your choice: 9
+You have been logged out.
+
+========== MAIN MENU ==========
